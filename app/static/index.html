@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Analyse locale de logs d'incidents avec Ollama">
+    <title>Incident AI Lab</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="pulse" aria-hidden="true"></span>
+        <span>INCIDENT AI LAB</span>
+      </div>
+      <span class="local-badge">LOCAL ONLY</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">DEVOPS · SRE · LOCAL AI</p>
+        <h1>Des logs bruts.<br><span>Un diagnostic exploitable.</span></h1>
+        <p>Analyse structurée d’incidents synthétiques, exécutée localement avec Ollama.</p>
+      </section>
+
+      <section class="workspace">
+        <article class="panel input-panel">
+          <div class="panel-heading">
+            <div>
+              <span class="step">01</span>
+              <h2>Signal d’entrée</h2>
+            </div>
+            <label class="select-label">Scénario
+              <select id="sample-select">
+                <option value="">Logs personnalisés</option>
+              </select>
+            </label>
+          </div>
+
+          <textarea id="logs" spellcheck="false" placeholder="Collez ici des logs synthétiques ou sélectionnez un scénario…"></textarea>
+
+          <div class="controls">
+            <label>Source
+              <select id="source">
+                <option value="kubernetes">Kubernetes</option>
+                <option value="kafka">Kafka</option>
+                <option value="application">Application</option>
+                <option value="generic">Générique</option>
+              </select>
+            </label>
+            <label>Moteur
+              <select id="engine">
+                <option value="ollama">Ollama · qwen3:8b</option>
+                <option value="heuristic">Heuristique · démo</option>
+              </select>
+            </label>
+            <button id="analyze" type="button">
+              <span>Analyser l’incident</span><span aria-hidden="true">→</span>
+            </button>
+          </div>
+          <p class="privacy">Les secrets évidents sont masqués avant l’analyse. Vérifiez toujours les données copiées.</p>
+        </article>
+
+        <article class="panel result-panel">
+          <div class="panel-heading">
+            <div>
+              <span class="step">02</span>
+              <h2>Diagnostic</h2>
+            </div>
+            <div id="severity" class="severity idle">EN ATTENTE</div>
+          </div>
+
+          <div id="empty-state" class="empty-state">
+            <div class="radar" aria-hidden="true"><span></span></div>
+            <p>Le diagnostic apparaîtra ici.</p>
+          </div>
+
+          <div id="result" class="result hidden">
+            <section>
+              <p class="label">Résumé</p>
+              <p id="summary" class="summary"></p>
+            </section>
+            <div class="result-grid">
+              <section>
+                <p class="label">Causes probables</p>
+                <ul id="causes"></ul>
+              </section>
+              <section>
+                <p class="label">Preuves</p>
+                <ul id="evidence" class="evidence"></ul>
+              </section>
+            </div>
+            <section>
+              <p class="label">Actions recommandées</p>
+              <ol id="actions"></ol>
+            </section>
+            <footer class="metrics">
+              <span id="confidence"></span>
+              <span id="duration"></span>
+              <span id="redactions"></span>
+            </footer>
+          </div>
+
+          <div id="error" class="error hidden"></div>
+        </article>
+      </section>
+    </main>
+
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>

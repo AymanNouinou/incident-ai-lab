@@ -1,0 +1,5 @@
+2026-08-20T09:14:21Z namespace=payments pod=payment-api-7d95b6f9c8-k2m4x level=INFO Starting application version=2.4.1
+2026-08-20T09:14:22Z namespace=payments pod=payment-api-7d95b6f9c8-k2m4x level=ERROR Configuration key DATABASE_URL is missing
+2026-08-20T09:14:22Z namespace=payments pod=payment-api-7d95b6f9c8-k2m4x level=ERROR Process exited with code 1
+2026-08-20T09:14:34Z namespace=payments pod=payment-api-7d95b6f9c8-k2m4x reason=BackOff message="Back-off restarting failed container payment-api"
+2026-08-20T09:15:02Z namespace=payments pod=payment-api-7d95b6f9c8-k2m4x status=CrashLoopBackOff restartCount=6

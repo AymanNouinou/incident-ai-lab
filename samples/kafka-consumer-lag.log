@@ -1,0 +1,6 @@
+2026-08-20T11:02:00Z group=invoice-worker topic=invoices partition=0 lag=1240 currentOffset=98210 logEndOffset=99450
+2026-08-20T11:02:00Z group=invoice-worker topic=invoices partition=1 lag=1820 currentOffset=97700 logEndOffset=99520
+2026-08-20T11:02:03Z group=invoice-worker event=rebalance generation=482 members=2
+2026-08-20T11:03:00Z group=invoice-worker topic=invoices partition=0 lag=2310 currentOffset=98310 logEndOffset=100620
+2026-08-20T11:03:00Z group=invoice-worker topic=invoices partition=1 lag=2944 currentOffset=97880 logEndOffset=100824
+2026-08-20T11:03:05Z group=invoice-worker level=WARN message="Consumer lag increasing for 5 consecutive intervals"
